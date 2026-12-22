@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranked Scrolling: install</title>
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --accent: #ff3d6e; --accent2: #7c5cff; --bg: #0d0d12; --surface: #16161e;
+    --surface-alt: #1b1b25; --border: #23232f; --text: #f1f1f5; --muted: #8a8a9e;
+    --star: #ffc940; --ok: #3ddc84;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+    background:
+      radial-gradient(900px 500px at 15% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent),
+      radial-gradient(800px 500px at 100% 10%, color-mix(in srgb, var(--accent2) 20%, transparent), transparent),
+      var(--bg);
+    display: flex; flex-direction: column; align-items: center;
+  }
+  main { width: min(720px, 100% - 32px); padding: 64px 0 40px; text-align: center; }
+  .logo { width: 112px; height: 112px; filter: drop-shadow(0 12px 30px color-mix(in srgb, var(--accent) 45%, transparent)); }
+  h1 { margin: 18px 0 4px; font-size: 44px; letter-spacing: 6px; font-weight: 900; line-height: 1.05; }
+  h1 span { display: block; font-size: 15px; letter-spacing: 9px; color: var(--muted); font-weight: 700; margin-top: 6px; }
+  .tagline { color: var(--muted); font-size: 18px; margin: 18px auto 34px; max-width: 520px; }
+  .tagline b { color: var(--star); font-weight: 600; }
+
+  .card { background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--border);
+          border-radius: 20px; padding: 28px; text-align: left; backdrop-filter: blur(8px); }
+  .card + .card { margin-top: 16px; }
+  .card h2 { margin: 0 0 4px; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+  .card .sub { color: var(--muted); margin: 0 0 20px; font-size: 14px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: 100%;
+         padding: 18px 24px; border-radius: 14px; border: 0; cursor: pointer; text-decoration: none;
+         font: inherit; font-size: 19px; font-weight: 700; color: #fff;
+         background: linear-gradient(90deg, var(--accent), var(--accent2));
+         box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 35%, transparent);
+         transition: transform .12s ease, box-shadow .12s ease; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 36px color-mix(in srgb, var(--accent) 45%, transparent); }
+  .btn small { font-weight: 500; opacity: .85; font-size: 14px; }
+  .btn.disabled { pointer-events: none; filter: grayscale(1); opacity: .5; }
+
+  ol.steps { margin: 20px 0 0; padding: 0; list-style: none; counter-reset: s; color: var(--muted); font-size: 15px; }
+  ol.steps li { counter-increment: s; display: flex; gap: 12px; align-items: baseline; margin: 10px 0; }
+  ol.steps li::before { content: counter(s); flex: none; width: 24px; height: 24px; border-radius: 50%;
+                        background: var(--surface-alt); color: var(--text); font-size: 13px; font-weight: 700;
+                        display: inline-flex; align-items: center; justify-content: center; }
+  ol.steps b { color: var(--text); font-weight: 600; }
+
+  .cmd { display: flex; align-items: stretch; background: #08080c; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .cmd code { flex: 1; padding: 16px; font: 14px/1.4 ui-monospace, "Cascadia Code", "JetBrains Mono", monospace; color: #e6e6f0;
+              white-space: nowrap; overflow-x: auto; }
+  .cmd button { border: 0; padding: 0 20px; font: inherit; font-weight: 700; cursor: pointer; color: #fff;
+                background: linear-gradient(90deg, var(--accent), var(--accent2)); min-width: 96px; }
+  .cmd button.done { background: var(--ok); color: #062; }
+
+  .other { margin-top: 26px; color: var(--muted); font-size: 14px; }
+  .other a, .card a { color: var(--text); }
+  .hidden { display: none; }
+  details { margin-top: 18px; color: var(--muted); font-size: 14px; }
+  details summary { cursor: pointer; color: var(--text); }
+  details code { background: #08080c; padding: 2px 6px; border-radius: 6px; }
+  footer { color: var(--muted); font-size: 13px; padding: 10px 16px 30px; text-align: center; }
+  .warn { color: #ffb020; text-align: center; margin-top: 12px; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="icon.png" alt="">
+  <h1>RANKED<span>SCROLLING</span></h1>
+  <p class="tagline">Send your best TikToks, Reels and Shorts to your friends.
+     They react with <b>any emoji</b>, you climb from Bronze to Diamond.</p>
+
+  <!-- Windows -->
+  <section class="card hidden" id="windows">
+    <h2>🪟 Windows</h2>
+    <p class="sub" id="win-meta">Windows 10 / 11, 64-bit</p>
+    <a class="btn" id="win-btn" href="#" download>⬇ Install Ranked Scrolling <small id="win-size"></small></a>
+    <ol class="steps">
+      <li><span>Click the button: the installer downloads.</span></li>
+      <li><span><b>Open it</b> (from your browser's downloads). If Windows says <i>"Windows protected your PC"</i>,
+          click <b>More info → Run anyway</b>.</span></li>
+      <li><span>That's it: <b>Ranked Scrolling</b> starts, and its icon is on your desktop and in the Start menu.</span></li>
+    </ol>
+  </section>
+
+  <!-- Linux -->
+  <section class="card hidden" id="linux">
+    <h2>🐧 Linux</h2>
+    <p class="sub" id="lin-meta">64-bit, any recent distribution</p>
+    <div class="cmd"><code id="lin-cmd">…</code><button id="copy">Copy</button></div>
+    <ol class="steps">
+      <li><span>Click <b>Copy</b>.</span></li>
+      <li><span>Open a <b>Terminal</b>, paste (<b>Ctrl+Shift+V</b>) and press <b>Enter</b>.</span></li>
+      <li><span>That's it: <b>Ranked Scrolling</b> starts, and its icon is on your desktop and in your app menu.</span></li>
+    </ol>
+    <details>
+      <summary>Prefer to do it by hand?</summary>
+      <p><a id="lin-file" href="#" download>Download the archive</a> <span id="lin-size"></span>, then:</p>
+      <p><code>tar xzf RankedScrolling-*-linux-x64.tar.gz &amp;&amp; RankedScrolling-*-linux-x64/install.sh</code></p>
+      <p>Uninstall: <code>~/.local/share/ranked-scrolling/install.sh --uninstall</code></p>
+    </details>
+  </section>
+
+  <!-- Android -->
+  <section class="card hidden" id="android">
+    <h2>🤖 Android</h2>
+    <p class="sub" id="and-meta">Android 9 or newer</p>
+    <a class="btn" id="and-btn" href="#" download>⬇ Download the app <small id="and-size"></small></a>
+    <ol class="steps">
+      <li><span>Tap the button, then <b>open</b> the downloaded file.</span></li>
+      <li><span>Allow installing apps from your browser when Android asks, then tap <b>Install</b>.
+          If Play Protect warns about it, tap <b>More details → Install anyway</b>.</span></li>
+      <li><span>That's it: <b>Ranked Scrolling</b> is in your apps.</span></li>
+    </ol>
+  </section>
+
+  <!-- iPhone -->
+  <section class="card hidden" id="iphone">
+    <h2>📱 iPhone</h2>
+    <p class="sub">Not on the App Store: installed from a PC with your free Apple ID</p>
+    <ol class="steps">
+      <li><span>On a Windows PC: install <b>iTunes</b>, <b>iCloud</b> (from Apple's website) and
+          <a href="https://sideloadly.io">Sideloadly</a>.</span></li>
+      <li><span>On that PC, download the app: <a id="ios-file" href="#" download><b>RankedScrolling-…-ios.ipa</b></a>
+          <span id="ios-size"></span>.</span></li>
+      <li><span>Plug the iPhone in, drop the <b>.ipa</b> in Sideloadly, type your Apple ID, click <b>Start</b>.</span></li>
+      <li><span>On the iPhone: <b>Settings → Privacy &amp; Security → Developer Mode</b> on, then
+          <b>Settings → General → VPN &amp; Device Management</b> → your Apple ID → <b>Trust</b>.</span></li>
+    </ol>
+    <p class="sub" style="margin: 14px 0 0">Apple limits it to 7 days: then install it again the same way (your account is kept).</p>
+  </section>
+
+  <p class="warn hidden" id="missing">No version is available yet: come back a bit later.</p>
+
+  <p class="other" id="other"></p>
+</main>
+<footer id="footer"></footer>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const mb = n => n ? `${(n / 1048576).toFixed(0)} MB` : "";
+
+  const NAMES = { windows: "Windows", linux: "Linux", android: "Android", iphone: "iPhone" };
+
+  function detectOs() {
+    const ua = navigator.userAgent;
+    if (/android/i.test(ua)) return "android";
+    if (/iphone|ipad|ipod/i.test(ua)) return "iphone";
+    const p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || ua;
+    if (/win/i.test(p)) return "windows";
+    if (/linux|x11|cros/i.test(p) && !/android/i.test(navigator.userAgent)) return "linux";
+    return "windows";
+  }
+
+  let current = "windows", notesLink = "";
+  function show(os) {
+    current = os;
+    for (const id of Object.keys(NAMES)) $(id).classList.toggle("hidden", id !== os);
+    $("other").innerHTML = `Not on ${NAMES[os]}? Install for `
+      + Object.keys(NAMES).filter(k => k !== os).map(k => `<a href="#${k}" data-os="${k}">${NAMES[k]}</a>`).join(" · ")
+      + notesLink;
+    for (const a of $("other").querySelectorAll("a[data-os]")) a.onclick = e => { e.preventDefault(); show(a.dataset.os); };
+    $("footer").innerHTML = {
+      windows: "To uninstall: <i>Settings → Apps → Ranked Scrolling → Uninstall</i>.",
+      linux: "To uninstall: <code>~/.local/share/ranked-scrolling/install.sh --uninstall</code>",
+      android: "To uninstall: long-press the app icon → <i>Uninstall</i>.",
+      iphone: "To uninstall: long-press the app icon → <i>Remove App</i>.",
+    }[os];
+  }
+
+  // Linux: one command that downloads and installs everything from this site.
+  const site = location.origin + location.pathname.replace(/\/[^/]*$/, "");
+  $("lin-cmd").textContent = `curl -fsSL ${site}/install.sh | bash -s ${site}`;
+  $("copy").onclick = async () => {
+    const text = $("lin-cmd").textContent;
+    try { await navigator.clipboard.writeText(text); }
+    catch { // http:// pages on another machine: no Clipboard API, fall back
+      const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t);
+      t.select(); document.execCommand("copy"); t.remove();
+    }
+    $("copy").textContent = "Copied ✓"; $("copy").classList.add("done");
+    setTimeout(() => { $("copy").textContent = "Copy"; $("copy").classList.remove("done"); }, 2000);
+  };
+
+  // downloads/version.json is written by build-downloads.sh
+  fetch("downloads/version.json", { cache: "no-store" })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(v => {
+      if (v.windows) {
+        $("win-btn").href = "downloads/" + v.windows.file;
+        $("win-size").textContent = `v${v.version} · ${mb(v.windows.size)}`;
+      } else $("win-btn").classList.add("disabled");
+      if (v.linux) {
+        $("lin-file").href = "downloads/" + v.linux.file;
+        $("lin-size").textContent = `(v${v.version}, ${mb(v.linux.size)})`;
+        $("lin-meta").textContent = `64-bit, any recent distribution · v${v.version} · ${mb(v.linux.size)}`;
+      }
+      if (v.ios) {
+        $("ios-file").href = "downloads/" + v.ios.file;
+        $("ios-file").innerHTML = `<b>${v.ios.file}</b>`;
+        $("ios-size").textContent = `(${mb(v.ios.size)})`;
+      }
+      if (v.notes && /^https:\/\//.test(v.notes)) {
+        notesLink = `<br><a href="${encodeURI(v.notes)}">What's new in v${v.version}</a>`;
+        show(current);
+      }
+      if (v.android) {
+        $("and-btn").href = "downloads/" + v.android.file;
+        $("and-size").textContent = `v${v.version} · ${mb(v.android.size)}`;
+      } else $("and-btn").classList.add("disabled");
+    })
+    .catch(() => {
+      $("missing").classList.remove("hidden");
+      $("win-btn").classList.add("disabled"); $("and-btn").classList.add("disabled");
+    });
+
+  const wanted = location.hash.slice(1);
+  show(NAMES[wanted] ? wanted : detectOs());
+</script>
+</body>
+</html>
