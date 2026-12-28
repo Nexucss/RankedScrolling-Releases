@@ -87,8 +87,23 @@ don't have to re-install every week.
 
 ### Videos on phones
 
-Phones play videos in the platform's own player (YouTube, TikTok, Instagram…), inside the
-app. Some videos only offer an **Open in …** button: it opens the official app.
+Swipe up and down through the videos your friends sent, like in TikTok. The server keeps a
+copy of each video, so it starts instantly in full quality (the next ones are downloaded
+ahead). When it has none, the video plays in the platform's own player (YouTube, TikTok,
+Instagram…); some videos only offer an **Open in …** button, which opens the official app.
+
+**Explore** tab: scroll your own TikTok, Instagram and YouTube Shorts feeds inside the app (log
+in once on each; likes and comments happen there, choose which apps appear with **⋯**), and
+send the video on screen to friends in one tap.
+
+### Notifications
+
+- **Phones**: install the free **ntfy** app (App Store / Google Play), then in Ranked Scrolling
+  go to **Profile → Notifications → Turn on → Subscribe in the ntfy app**. You're notified of
+  new videos, messages, reactions and friend requests when the app isn't open.
+- **PCs**: notifications appear while the window is in the background. Closing the window
+  keeps the app in the system tray (right-click its icon → **Quit** to stop it); this can be
+  turned off in Profile → Notifications.
 
 ### First launch
 

@@ -108,6 +108,40 @@ server's public IP, and ports 80 and 443 open/forwarded to it.
 
 Port 7777 no longer needs to be open to the internet: only 80 and 443 are.
 
+### Videos for phones (port 7778)
+
+Phones can't download TikTok / Instagram / YouTube videos themselves. The server does it
+for them, **only for the videos players send each other**: it keeps an MP4 copy for 3 days
+(5 GB max, oldest deleted first) and serves it on port **7778** (`/media/…`). Phones then
+play the video natively, like in the platforms' own apps. Without a copy (or with an
+older server), phones fall back to the platforms' embedded players.
+
+- It needs **yt-dlp** (downloaded automatically next to the database, updated daily) and
+  **ffmpeg** (`sudo apt install ffmpeg` on Ubuntu/Debian; on Windows, put `ffmpeg.exe`
+  next to `rs-server.exe` or pass `--ffmpeg`).
+- Behind Caddy, the provided `Caddyfile` already sends `/media/` to port 7778.
+- Behind **Nginx**, add this to the server block that proxies `wss://` to port 7777:
+  ```nginx
+  location /media/ {
+      proxy_pass http://127.0.0.1:7778;
+      proxy_buffering off;
+  }
+  ```
+- Without a proxy (local network), players' apps use `http://<server>:7778` directly:
+  open port 7778 in the firewall like 7777.
+- YouTube sometimes refuses servers ("Sign in to confirm you're not a bot"): those
+  videos simply use YouTube's player on phones. `--cookies cookies.txt` (exported from a
+  browser where you're logged in, ideally with a spare account) fixes it.
+- Don't want it? `--no-media`: phones use the embedded players, as before.
+
+### Notifications (ntfy)
+
+Players can get a notification on their phone when a friend sends a video or a message,
+even with the app closed, through the free [ntfy](https://ntfy.sh) app (Profile →
+Notifications). Each player gets a private random topic; the server only pushes when none
+of their apps is open, at most a few per minute. Pushes go to `https://ntfy.sh` by default;
+`--ntfy https://ntfy.your-domain` uses your own ntfy server, `--ntfy off` disables them.
+
 ## 6. Run it in the background
 
 ### Linux: systemd service (starts on boot, restarts on crash)
@@ -208,6 +242,15 @@ To restore, stop the server and put the backup back as `ranked.db` (delete the `
 | `--port <port>` | `7777` | Port to listen on. |
 | `--db <file>` | `ranked.db` | Database file (its folder is created if needed). |
 | `--no-update-check` | | Don't check for new versions. |
+| `--no-media` | | No video copies for phones (they use the platforms' players). |
+| `--media-port <port>` | `7778` | Port of the video copies (`/media/…`). |
+| `--media-dir <folder>` | `<database folder>/media` | Where the copies are kept. |
+| `--media-url <url>` | | Public address of `/media/` if it isn't on the same host as `wss://`. |
+| `--media-max-gb <n>` | `5` | Disk space for the copies. |
+| `--media-days <n>` | `3` | How long a copy is kept. |
+| `--ytdlp <file>` / `--ffmpeg <file>` | auto | Paths of yt-dlp / ffmpeg. |
+| `--cookies <file>` | | Cookies (Netscape format) for yt-dlp, e.g. for YouTube. |
+| `--ntfy <url>` \| `off` | `https://ntfy.sh` | Phone notifications server. |
 | `--version` | | Print the version. |
 | `--help` | | List the options. |
 
@@ -221,6 +264,7 @@ To restore, stop the server and put the backup back as `ranked.db` (delete the `
 | Players see "Your app is too old for this server" | They must update their app (the banner offers the download). |
 | Linux: `GLIBC_2.xx not found` | Your distribution is too old: use a more recent one (Ubuntu 22.04+, Debian 12+). |
 | Windows: "Windows protected your PC" | Click **More info → Run anyway** (the files are not code-signed yet). |
+| Phones play videos in the platform's player instead of natively | The server can't make a copy: check `journalctl -u rs-server` (ffmpeg missing? YouTube asking to sign in? `/media/` not proxied?). |
 | A player forgot their password | There is no password reset yet: they need a new account. |
 
 Security notes: passwords are hashed (PBKDF2-SHA256) and never stored in clear; sessions
