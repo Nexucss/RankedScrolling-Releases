@@ -92,9 +92,23 @@ copy of each video, so it starts instantly in full quality (the next ones are do
 ahead). When it has none, the video plays in the platform's own player (YouTube, TikTok,
 Instagram…); some videos only offer an **Open in …** button, which opens the official app.
 
-**Explore** tab: scroll your own TikTok, Instagram and YouTube Shorts feeds inside the app (log
-in once on each; likes and comments happen there, choose which apps appear with **⋯**), and
-send the video on screen to friends in one tap.
+### Scroll: your own feeds, mixed (PC and phones)
+
+The **Scroll** tab mixes your own TikTok, Instagram and YouTube feeds, with nothing but the
+videos: no comments, no shop, no other tabs. Connect the apps you want (**+ TikTok**, …: you
+log in on the app's own page, Ranked Scrolling never sees your passwords), then pick which
+ones to scroll with the buttons at the top; one app alone works too.
+
+- **Like** likes the video on the platform itself, **Send** sends it to your friends without
+  leaving the feed, **Share** / **Copy link** gives you its link.
+- **PC**: wheel or ↑ ↓ for the next video, Space to pause, L like, S send, M sound. Google
+  refuses logins inside apps: for YouTube, log in in your usual browser and use **Import
+  from my browser** in the login window.
+- **Phones**: swipe like in TikTok, tap a video for its sound or to pause it. YouTube can
+  also be used **without an account**.
+
+These sites don't offer this officially: if one changes its pages, Scroll may need an
+app update to keep working with it.
 
 ### Notifications
 

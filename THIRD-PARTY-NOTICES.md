@@ -13,6 +13,20 @@ The packages include the following third-party components, each under its own li
 - The Qt libraries are dynamically linked and can be replaced by a compatible build of the
   same Qt version.
 
+## Qt WebEngine (Chromium)
+
+- Used by: the PC app's Scroll tab (the TikTok, Instagram and YouTube sites of the player's
+  own accounts).
+- Qt WebEngine is under the LGPL v3; it contains Chromium, whose components are under the BSD
+  license and other open-source licenses. The full list ships with Qt WebEngine and is
+  available at https://doc.qt.io/qt-6/qtwebengine-licensing.html.
+
+## QuickJS (quickjs-ng)
+
+- Used by: yt-dlp, which needs a JavaScript runtime for YouTube (`qjs` / `qjs.exe`, shipped
+  with the PC app and downloaded by servers).
+- License: MIT. Source code: https://github.com/quickjs-ng/quickjs
+
 ## FFmpeg
 
 - Used by: the app (video playback through Qt Multimedia, and `ffmpeg` / `ffmpeg.exe`
